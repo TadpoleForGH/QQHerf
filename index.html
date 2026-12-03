@@ -148,4 +148,16 @@
             document.title = titleText;
 
             // ==================== 跳转目标 ====================
+            const jumpUrl = customUrl || `https://a.app.qq.com/o/simple.jsp?pkgname=${encodeURIComponent(gamePkg)}`;
+
+            // ==================== 延迟跳转 ====================
+            // 给对方 2 秒看到"加载中"的假象，然后跳转到应用市场
+            const delay = parseInt(params.get('delay') || '2000', 10);
+            setTimeout(function () {
+                window.location.href = jumpUrl;
+            }, Math.max(500, delay));
+        })();
+    </script>
+</body>
+</html>
           
